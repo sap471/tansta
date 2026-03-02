@@ -1,0 +1,40 @@
+{
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.organizeImports.biome": "explicit"
+  },
+
+  "files.readonlyInclude": {
+    "**/routeTree.gen.ts": true,
+    "**/.tanstack/**/*": true,
+    "pnpm-lock.yaml": true,
+    "bun.lock": true
+  },
+
+  "files.watcherExclude": {
+    "**/routeTree.gen.ts": true,
+    "**/.tanstack/**/*": true,
+    "pnpm-lock.yaml": true,
+    "bun.lock": true
+  },
+
+  "search.exclude": {
+    "**/routeTree.gen.ts": true,
+    "**/.tanstack/**/*": true,
+    "pnpm-lock.yaml": true,
+    "bun.lock": true
+  },
+
+  "files.associations": {
+    "*.css": "tailwindcss",
+    "*.scss": "tailwindcss"
+  },
+
+  "typescript.tsdk": "./node_modules/typescript/lib",
+
+  "biome.lsp.bin": "./node_modules/@biomejs/biome/bin/biome",
+
+  "[json][jsonc][typescript][typescriptreact][javascript][javascriptreact]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  }
+}
