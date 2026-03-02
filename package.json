@@ -4,10 +4,18 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build"
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node .output/server/index.mjs",
+    "lint": "biome lint --fix",
+    "format": "biome format --fix"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sap471/tansta"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.4",
+    "@biomejs/biome": "^2.4.5",
     "@tailwindcss/vite": "^4.2.1",
     "@tanstack/devtools-vite": "^0.5.2",
     "@types/bun": "latest",
@@ -37,7 +45,7 @@
     "@tanstack/react-router-devtools": "^1.163.3",
     "@tanstack/react-router-ssr-query": "^1.163.3",
     "@tanstack/react-start": "^1.166.1",
-    "better-auth": "^1.5.0",
+    "better-auth": "^1.5.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "dotenv": "^17.3.1",

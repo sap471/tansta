@@ -1,19 +1,10 @@
 import { IconKey } from "@tabler/icons-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { ChangePasswordForm } from "./change-password-form";
 
-export function ChangePasswordDialog({
-  ...props
-}: React.ComponentProps<typeof Button>) {
+export function ChangePasswordDialog({ ...props }: React.ComponentProps<typeof Button>) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -28,9 +19,7 @@ export function ChangePasswordDialog({
       <SheetContent>
         <SheetHeader>
           <SheetTitle>Change Password</SheetTitle>
-          <SheetDescription>
-            Change your password here. Click save when you're done.
-          </SheetDescription>
+          <SheetDescription>Change your password here. Click save when you're done.</SheetDescription>
         </SheetHeader>
 
         <div className="px-4">

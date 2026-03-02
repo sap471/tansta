@@ -3,12 +3,7 @@ import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import z from "zod";
 import { Button } from "@/components/ui/button";
-import {
-  Field,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field";
+import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/auth-client";
 
@@ -68,20 +63,11 @@ export function ChangePasswordForm({ onSuccess }: { onSuccess?: () => void }) {
           name="currentPassword"
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel data-invalid={fieldState.invalid}>
-                Current Password
-              </FieldLabel>
+              <FieldLabel data-invalid={fieldState.invalid}>Current Password</FieldLabel>
 
-              <Input
-                id={field.name}
-                type="password"
-                placeholder="••••••••"
-                {...field}
-              />
+              <Input id={field.name} type="password" placeholder="••••••••" {...field} />
 
-              {fieldState.error && (
-                <FieldError>{fieldState.error.message}</FieldError>
-              )}
+              {fieldState.error && <FieldError>{fieldState.error.message}</FieldError>}
             </Field>
           )}
         />
@@ -91,20 +77,11 @@ export function ChangePasswordForm({ onSuccess }: { onSuccess?: () => void }) {
           name="newPassword"
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel data-invalid={fieldState.invalid}>
-                New Password
-              </FieldLabel>
+              <FieldLabel data-invalid={fieldState.invalid}>New Password</FieldLabel>
 
-              <Input
-                id={field.name}
-                type="password"
-                placeholder="••••••••"
-                {...field}
-              />
+              <Input id={field.name} type="password" placeholder="••••••••" {...field} />
 
-              {fieldState.error && (
-                <FieldError>{fieldState.error.message}</FieldError>
-              )}
+              {fieldState.error && <FieldError>{fieldState.error.message}</FieldError>}
             </Field>
           )}
         />
@@ -114,20 +91,11 @@ export function ChangePasswordForm({ onSuccess }: { onSuccess?: () => void }) {
           name="confirmPassword"
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel data-invalid={fieldState.invalid}>
-                Confirm Password
-              </FieldLabel>
+              <FieldLabel data-invalid={fieldState.invalid}>Confirm Password</FieldLabel>
 
-              <Input
-                id={field.name}
-                type="password"
-                placeholder="••••••••"
-                {...field}
-              />
+              <Input id={field.name} type="password" placeholder="••••••••" {...field} />
 
-              {fieldState.error && (
-                <FieldError>{fieldState.error.message}</FieldError>
-              )}
+              {fieldState.error && <FieldError>{fieldState.error.message}</FieldError>}
             </Field>
           )}
         />

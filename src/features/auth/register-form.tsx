@@ -3,13 +3,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field";
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/auth-client";
 import { type RegisterSchema, registerSchema } from "./form-schema";
@@ -44,9 +38,7 @@ export function RegisterForm() {
     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
       <FieldGroup>
         <Field>
-          <div className="text-lg text-center font-bold tracking-wide">
-            Register
-          </div>
+          <div className="text-lg text-center font-bold tracking-wide">Register</div>
           <span className="text-sm text-muted-foreground text-center">
             Enter your details and start your journey with us.
           </span>
@@ -127,11 +119,7 @@ export function RegisterForm() {
 
         <Field>
           <FieldDescription>
-            By registering, you agree to our{" "}
-            <span className="text-primary hover:underline">
-              Terms of Service
-            </span>{" "}
-            and{" "}
+            By registering, you agree to our <span className="text-primary hover:underline">Terms of Service</span> and{" "}
             <span className="text-primary hover:underline">Privacy Policy</span>
           </FieldDescription>
 

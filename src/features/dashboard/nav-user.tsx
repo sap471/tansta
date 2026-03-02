@@ -50,9 +50,7 @@ export function NavUser({ ...props }: React.ComponentProps<typeof Button>) {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" {...props}>
           <Avatar>
-            {user.image && (
-              <AvatarImage src={user.image} alt={user.name ?? "User"} />
-            )}
+            {user.image && <AvatarImage src={user.image} alt={user.name ?? "User"} />}
             <AvatarFallback>{initial}</AvatarFallback>
           </Avatar>
         </Button>
@@ -65,26 +63,19 @@ export function NavUser({ ...props }: React.ComponentProps<typeof Button>) {
             <DropdownMenuItem aria-label="Profile">
               <div className="flex items-center gap-2">
                 <Avatar>
-                  {user.image && (
-                    <AvatarImage src={user.image} alt={user.name ?? "User"} />
-                  )}
+                  {user.image && <AvatarImage src={user.image} alt={user.name ?? "User"} />}
                   <AvatarFallback>{initial}</AvatarFallback>
                 </Avatar>
                 <div className="flex flex-col">
                   <span className="text-sm font-medium">{user?.name}</span>
-                  <span className="text-xs text-muted-foreground">
-                    {user?.email}
-                  </span>
+                  <span className="text-xs text-muted-foreground">{user?.email}</span>
                 </div>
               </div>
             </DropdownMenuItem>
           </Link>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem
-          className="cursor-pointer"
-          onClick={() => handleLogout()}
-        >
+        <DropdownMenuItem className="cursor-pointer" onClick={() => handleLogout()}>
           <IconLogout />
           <span>Logout</span>
         </DropdownMenuItem>

@@ -1,9 +1,5 @@
 import { createMiddleware, createServerFn } from "@tanstack/react-start";
-import {
-  getRequest,
-  setResponseHeader,
-  setResponseStatus,
-} from "@tanstack/react-start/server";
+import { getRequest, setResponseHeader, setResponseStatus } from "@tanstack/react-start/server";
 import { auth } from "./auth";
 
 const getAuthUser = async () => {

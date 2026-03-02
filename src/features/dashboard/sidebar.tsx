@@ -16,9 +16,7 @@ import { SidebarNavCollapsible } from "./nav-collapsible";
 import { SidebarNavLink } from "./nav-link";
 import type { TNavCollapsible, TNavLink } from "./types";
 
-export function DashboardSidebar({
-  ...props
-}: React.ComponentProps<typeof Sidebar>) {
+export function DashboardSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
     <Sidebar {...props}>
       <SidebarHeader>
@@ -35,17 +33,10 @@ export function DashboardSidebar({
               <SidebarMenu>
                 {group.items.map((item) => {
                   if (item.items && item.items.length > 0) {
-                    return (
-                      <SidebarNavCollapsible
-                        key={item.label}
-                        {...(item as TNavCollapsible)}
-                      />
-                    );
+                    return <SidebarNavCollapsible key={item.label} {...(item as TNavCollapsible)} />;
                   }
 
-                  return (
-                    <SidebarNavLink key={item.href} {...(item as TNavLink)} />
-                  );
+                  return <SidebarNavLink key={item.href} {...(item as TNavLink)} />;
                 })}
               </SidebarMenu>
             </SidebarGroupContent>

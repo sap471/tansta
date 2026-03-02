@@ -16,19 +16,14 @@ function RouteComponent() {
       <div className="w-full max-w-sm border p-6 shadow-md">
         <div className="flex flex-col gap-6">
           <div className="flex flex-col items-center gap-2 text-center">
-            <Link
-              to="/"
-              className="flex flex-col items-center gap-2 font-medium"
-            >
+            <Link to="/" className="flex flex-col items-center gap-2 font-medium">
               <div className="flex size-8 items-center justify-center rounded-md">
                 <IconLambda className="size-6" />
               </div>
               <span className="sr-only">Tansta</span>
             </Link>
             <h1 className="text-xl font-bold">Tansta</h1>
-            <FieldDescription>
-              a tanstack start starter template
-            </FieldDescription>
+            <FieldDescription>a tanstack start starter template</FieldDescription>
           </div>
 
           <Suspense>
@@ -37,12 +32,7 @@ function RouteComponent() {
 
           <div className="flex items-center justify-center gap-1">
             <Button variant="ghost" size="icon" asChild>
-              <a
-                href="https://github.com"
-                target="_blank"
-                rel="noopener"
-                className="hover:text-gray-400"
-              >
+              <a href="https://github.com" target="_blank" rel="noopener" className="hover:text-gray-400">
                 <IconBrandGithub />
               </a>
             </Button>

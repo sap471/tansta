@@ -11,9 +11,7 @@ export function DashboardLayout({ children }: PropsWithChildren) {
       <SidebarInset className="overflow-hidden">
         <DashboardHeader />
 
-        <main className="flex flex-1 flex-col gap-4 p-4 px-6 overflow-y-auto">
-          {children}
-        </main>
+        <main className="flex flex-1 flex-col gap-4 p-4 px-6 overflow-y-auto">{children}</main>
       </SidebarInset>
     </SidebarProvider>
   );

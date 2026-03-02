@@ -5,20 +5,8 @@ import { toast } from "sonner";
 import z from "zod";
 import { AvatarUpload } from "@/components/custom/avatar-upload";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  Field,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field";
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/use-auth";
 import { authClient } from "@/lib/auth-client";
@@ -94,11 +82,7 @@ export function ProfileCard() {
 
                   <Input {...field} />
 
-                  {fieldState.invalid && (
-                    <FieldError>
-                      {fieldState.error?.message ?? "Invalid name"}
-                    </FieldError>
-                  )}
+                  {fieldState.invalid && <FieldError>{fieldState.error?.message ?? "Invalid name"}</FieldError>}
                 </Field>
               )}
             />
@@ -112,11 +96,7 @@ export function ProfileCard() {
 
                   <Input type="email" disabled {...field} />
 
-                  {fieldState.invalid && (
-                    <FieldError>
-                      {fieldState.error?.message ?? "Invalid email"}
-                    </FieldError>
-                  )}
+                  {fieldState.invalid && <FieldError>{fieldState.error?.message ?? "Invalid email"}</FieldError>}
                 </Field>
               )}
             />

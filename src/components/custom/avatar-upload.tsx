@@ -3,11 +3,7 @@
 import { CircleAlertIcon, UserIcon, XIcon } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import {
-  type FileWithPreview,
-  formatBytes,
-  useFileUpload,
-} from "@/hooks/use-file-upload";
+import { type FileWithPreview, formatBytes, useFileUpload } from "@/hooks/use-file-upload";
 import { cn } from "@/lib/utils";
 
 interface AvatarUploadProps {
@@ -25,15 +21,7 @@ export function AvatarUpload({
 }: AvatarUploadProps) {
   const [
     { files, isDragging, errors },
-    {
-      removeFile,
-      handleDragEnter,
-      handleDragLeave,
-      handleDragOver,
-      handleDrop,
-      openFileDialog,
-      getInputProps,
-    },
+    { removeFile, handleDragEnter, handleDragLeave, handleDragOver, handleDrop, openFileDialog, getInputProps },
   ] = useFileUpload({
     maxFiles: 1,
     maxSize,
@@ -60,9 +48,7 @@ export function AvatarUpload({
         <div
           className={cn(
             "group/avatar relative h-24 w-24 cursor-pointer overflow-hidden rounded-full border border-dashed transition-colors",
-            isDragging
-              ? "border-primary bg-primary/5"
-              : "border-muted-foreground/25 hover:border-muted-foreground/20",
+            isDragging ? "border-primary bg-primary/5" : "border-muted-foreground/25 hover:border-muted-foreground/20",
             previewUrl && "border-solid",
           )}
           onDragEnter={handleDragEnter}
@@ -74,11 +60,7 @@ export function AvatarUpload({
           <input {...getInputProps()} className="sr-only" />
 
           {previewUrl ? (
-            <img
-              src={previewUrl}
-              alt="Avatar"
-              className="h-full w-full object-cover"
-            />
+            <img src={previewUrl} alt="Avatar" className="h-full w-full object-cover" />
           ) : (
             <div className="flex h-full w-full items-center justify-center">
               <UserIcon className="text-muted-foreground size-6" />
@@ -102,12 +84,8 @@ export function AvatarUpload({
 
       {/* Upload Instructions */}
       <div className="space-y-0.5 text-center">
-        <p className="text-sm font-medium">
-          {currentFile ? "Avatar uploaded" : "Upload avatar"}
-        </p>
-        <p className="text-muted-foreground text-xs">
-          PNG, JPG up to {formatBytes(maxSize)}
-        </p>
+        <p className="text-sm font-medium">{currentFile ? "Avatar uploaded" : "Upload avatar"}</p>
+        <p className="text-muted-foreground text-xs">PNG, JPG up to {formatBytes(maxSize)}</p>
       </div>
 
       {/* Error Messages */}

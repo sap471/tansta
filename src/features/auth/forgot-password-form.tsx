@@ -5,13 +5,7 @@ import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import type z from "zod";
 import { Button } from "@/components/ui/button";
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field";
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/auth-client";
 import { loginSchema } from "./form-schema";
@@ -57,20 +51,17 @@ export function ForgotPasswordForm() {
     <form method="post" onSubmit={onSubmit}>
       <FieldGroup>
         <Field>
-          <div className="text-lg text-center font-bold tracking-wide">
-            Forgot Password
-          </div>
+          <div className="text-lg text-center font-bold tracking-wide">Forgot Password</div>
           <span className="text-sm text-muted-foreground text-center">
-            Enter your email address and we will send you a link to reset your
-            password.
+            Enter your email address and we will send you a link to reset your password.
           </span>
         </Field>
 
         {success && (
           <Field>
             <div className="text-sm text-center text-green-500 bg-green-600/10 p-2 rounded-md">
-              If your email is in our system, you will receive an email with
-              instructions about how to reset your password in a few minutes.
+              If your email is in our system, you will receive an email with instructions about how to reset your
+              password in a few minutes.
             </div>
           </Field>
         )}
@@ -94,11 +85,7 @@ export function ForgotPasswordForm() {
         />
 
         <Field>
-          <Button
-            type="submit"
-            className="w-full"
-            disabled={loading || success}
-          >
+          <Button type="submit" className="w-full" disabled={loading || success}>
             {loading ? "Loading..." : "Reset Password"}
           </Button>
         </Field>

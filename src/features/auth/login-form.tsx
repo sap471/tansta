@@ -1,30 +1,13 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import {
-  IconBrandGithub,
-  IconBrandGoogle,
-  IconEye,
-  IconEyeOff,
-} from "@tabler/icons-react";
+import { IconBrandGithub, IconBrandGoogle, IconEye, IconEyeOff } from "@tabler/icons-react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-  FieldSeparator,
-} from "@/components/ui/field";
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldSeparator } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-} from "@/components/ui/input-group";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
 import { authClient } from "@/lib/auth-client";
 import { authQueryOptions } from "@/lib/auth-queries";
 import { Route } from "@/routes/__root";
@@ -62,16 +45,10 @@ export function LoginForm() {
   const loading = form.formState.isSubmitting;
 
   return (
-    <form
-      method="post"
-      className="space-y-6"
-      onSubmit={form.handleSubmit(handleLogin)}
-    >
+    <form method="post" className="space-y-6" onSubmit={form.handleSubmit(handleLogin)}>
       <FieldGroup>
         <Field>
-          <div className="text-lg text-center font-bold tracking-wide">
-            Login
-          </div>
+          <div className="text-lg text-center font-bold tracking-wide">Login</div>
           <span className="text-sm text-muted-foreground text-center">
             Enter your email and password to login to your account.
           </span>
@@ -124,16 +101,12 @@ export function LoginForm() {
                     placeholder="********"
                   />
                   <InputGroupAddon align="inline-end">
-                    <InputGroupButton
-                      onClick={() => setShowPassword(!showPassword)}
-                    >
+                    <InputGroupButton onClick={() => setShowPassword(!showPassword)}>
                       {showPassword ? <IconEyeOff /> : <IconEye />}
                     </InputGroupButton>
                   </InputGroupAddon>
                 </InputGroup>
-                {fieldState.invalid && (
-                  <FieldError errors={[fieldState.error]} />
-                )}
+                {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
               </Field>
             );
           }}
@@ -174,10 +147,7 @@ export function LoginForm() {
 
       <FieldDescription className="text-center">
         Don&apos;t have an account?{" "}
-        <Link
-          to="/register"
-          className="font-medium underline underline-offset-4"
-        >
+        <Link to="/register" className="font-medium underline underline-offset-4">
           Register
         </Link>
       </FieldDescription>

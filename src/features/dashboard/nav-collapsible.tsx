@@ -1,24 +1,11 @@
 import { IconChevronRight } from "@tabler/icons-react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
-import {
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubItem,
-} from "@/components/ui/sidebar";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { SidebarMenuButton, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubItem } from "@/components/ui/sidebar";
 import type { TNavCollapsible } from "./types";
 
-export function SidebarNavCollapsible({
-  label,
-  icon: Icon,
-  items,
-}: TNavCollapsible) {
+export function SidebarNavCollapsible({ label, icon: Icon, items }: TNavCollapsible) {
   const [open, setOpen] = useState(false);
   const location = useLocation();
 

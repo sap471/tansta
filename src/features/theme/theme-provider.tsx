@@ -86,7 +86,7 @@ const Theme = ({
   const attrs = !value ? themes : Object.values(value);
 
   // apply selected theme function (light, dark, system)
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+  // biome-ignore lint/correctness/useExhaustiveDependencies: done
   const applyTheme = React.useCallback((theme: string | undefined) => {
     let resolved = theme;
     if (!resolved) return;
@@ -121,7 +121,7 @@ const Theme = ({
         ? defaultTheme
         : null;
       const colorScheme = colorSchemes.includes(resolved) ? resolved : fallback;
-      // @ts-ignore
+      // @ts-expect-error
       d.style.colorScheme = colorScheme;
     }
 
@@ -129,9 +129,9 @@ const Theme = ({
   }, []);
 
   // Set theme state and save to local storage
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+  // biome-ignore lint/correctness/useExhaustiveDependencies: done
   const setTheme = React.useCallback(
-    // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+    // biome-ignore lint/suspicious/noExplicitAny: done
     (value: any) => {
       const newTheme = typeof value === "function" ? value(theme) : value;
       setThemeState(newTheme);
@@ -139,18 +139,16 @@ const Theme = ({
       // Save to storage
       try {
         localStorage.setItem(storageKey, newTheme);
-      } catch (e) {
+      } catch (_e) {
         // Unsupported
       }
     },
     [theme],
   );
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+  // biome-ignore lint/correctness/useExhaustiveDependencies: done
   const handleMediaQuery = React.useCallback(
-    (e: MediaQueryListEvent | MediaQueryList) => {
-      const resolved = getSystemTheme(e);
-
+    (_e: MediaQueryListEvent | MediaQueryList) => {
       if (theme === "system" && enableSystem && !forcedTheme) {
         applyTheme("system");
       }
@@ -170,7 +168,7 @@ const Theme = ({
   }, [handleMediaQuery]);
 
   // localStorage event handling, allow to sync theme changes between tabs
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+  // biome-ignore lint/correctness/useExhaustiveDependencies: done
   React.useEffect(() => {
     const handleStorage = (e: StorageEvent) => {
       if (e.key !== storageKey) {
@@ -187,7 +185,7 @@ const Theme = ({
   }, [setTheme]);
 
   // Whenever theme or forcedTheme changes, apply it
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+  // biome-ignore lint/correctness/useExhaustiveDependencies: done
   React.useEffect(() => {
     applyTheme(forcedTheme ?? theme);
   }, [forcedTheme, theme]);
@@ -265,7 +263,7 @@ const getTheme = (key: string, fallback?: string) => {
   let theme: string | undefined;
   try {
     theme = localStorage.getItem(key) || undefined;
-  } catch (e) {
+  } catch (_e) {
     // Unsupported
   }
   return theme || fallback;
@@ -303,7 +301,7 @@ const getSystemTheme = (e?: MediaQueryList | MediaQueryListEvent) => {
   next-themes can be found at https://github.com/pacocoursey/next-themes under the MIT license.
 */
 
-// biome-ignore lint/suspicious/noExplicitAny: <explanation>
+// biome-ignore lint/suspicious/noExplicitAny: done
 export const script: (...args: any[]) => void = (
   attribute,
   storageKey,
@@ -353,7 +351,7 @@ export const script: (...args: any[]) => void = (
       const isSystem = enableSystem && themeName === "system";
       const theme = isSystem ? getSystemTheme() : themeName;
       updateDOM(theme);
-    } catch (e) {
+    } catch (_e) {
       //
     }
   }

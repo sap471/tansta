@@ -8,11 +8,7 @@ export function useAuth() {
 }
 
 export function useAuthSuspense() {
-  const {
-    data: user,
-    isPending,
-    refetch,
-  } = useSuspenseQuery(authQueryOptions());
+  const { data: user, isPending, refetch } = useSuspenseQuery(authQueryOptions());
 
   return { user, isPending, refetch };
 }
